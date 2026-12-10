@@ -1,14 +1,21 @@
+import 'react-native-gesture-handler';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import StackNavigator from './navigation/StackNavigator';
-import TabNavigator from './navigation/TabNavigator';
 import DrawerNavigator from './navigation/DrawerNavigator';
 
 export default function App() {
   return (
-    <NavigationContainer>
-      {/* <StackNavigator /> */}
-       {/* <TabNavigator /> */}
+    <GestureHandlerRootView style={styles.container}>
+      <NavigationContainer>
         <DrawerNavigator />
-    </NavigationContainer>
+      </NavigationContainer>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});

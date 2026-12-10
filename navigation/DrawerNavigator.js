@@ -1,21 +1,43 @@
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import HomeScreen from '../screens/HomeScreen';
+import { Ionicons } from '@expo/vector-icons';
+import TabNavigator from './TabNavigator';
 import ProfileScreen from '../screens/ProfileScreen';
 import SettingsScreen from '../screens/SettingsScreen';
-import Test from '../screens/Test';
-import SalaryCalculatorScreen from '../screens/SalaryCalculatorScreen';
+import DashboardScreen from '../screens/DashboardScreen';
 
 const Drawer = createDrawerNavigator();
 
 export default function DrawerNavigator() {
   return (
-    <Drawer.Navigator>
-      <Drawer.Screen name = "Test" component={Test}/>
-      <Drawer.Screen name="Home" component={HomeScreen} />
+    <Drawer.Navigator
+      screenOptions={({ route }) => ({
+        headerStyle: { backgroundColor: '#2563EB' },
+        headerTintColor: '#FFFFFF',
+        headerTitleStyle: { fontWeight: '700' },
+        drawerActiveTintColor: '#2563EB',
+        drawerInactiveTintColor: '#64748B',
+        drawerLabelStyle: { fontSize: 16 },
+        drawerIcon: ({ color, size }) => {
+          let iconName = 'home';
+          if (route.name === 'Dashboard') iconName = 'grid';
+          if (route.name === 'Profile') iconName = 'person';
+          if (route.name === 'Settings') iconName = 'settings';
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+      })}
+    >
+      <Drawer.Screen
+        name="Home"
+        component={TabNavigator}
+        options={{ title: 'Home', headerShown: false }}
+      />
+      <Drawer.Screen
+        name="Dashboard"
+        component={DashboardScreen}
+        options={{ title: 'Dashboard' }}
+      />
       <Drawer.Screen name="Profile" component={ProfileScreen} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
-      <Drawer.Screen name = "Salary Calculator" component={SalaryCalculatorScreen}/>
-      
     </Drawer.Navigator>
   );
 }

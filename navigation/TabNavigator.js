@@ -1,19 +1,34 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeScreen from '../screens/HomeScreen';
+import { Ionicons } from '@expo/vector-icons';
+import StackNavigator from './StackNavigator';
+import ProfileScreen from '../screens/ProfileScreen';
 import SettingsScreen from '../screens/SettingsScreen';
-import Test from '../screens/Test';
-import SalaryCalculatorScreen from '../screens/SalaryCalculatorScreen';
-
 
 const Tab = createBottomTabNavigator();
 
 export default function TabNavigator() {
   return (
-    <Tab.Navigator>
-      <Tab.Screen name="Home" component={HomeScreen} />
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: '#2563EB',
+        tabBarInactiveTintColor: '#64748B',
+        tabBarStyle: { height: 64, paddingBottom: 8, paddingTop: 8 },
+        tabBarIcon: ({ color, size }) => {
+          let iconName = 'home';
+          if (route.name === 'Profile') iconName = 'person';
+          if (route.name === 'Settings') iconName = 'settings';
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+      })}
+    >
+      <Tab.Screen
+        name="Home"
+        component={StackNavigator}
+        options={{ title: 'Home' }}
+      />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />
-      <Tab.Screen name = "Test" component={Test}/>
-      <Tab.Screen name = "Salary Calculator" component={SalaryCalculatorScreen}/>
     </Tab.Navigator>
   );
 }
