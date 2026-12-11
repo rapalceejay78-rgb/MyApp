@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import TabNavigator from './TabNavigator';
 import SettingsScreen from '../screens/SettingsScreen';
 import DashboardScreen from '../screens/DashboardScreen';
+import HistoryScreen from '../screens/HistoryScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -19,6 +20,7 @@ export default function DrawerNavigator() {
         drawerIcon: ({ color, size }) => {
           let iconName = 'home';
           if (route.name === 'Dashboard') iconName = 'grid';
+          if (route.name === 'History') iconName = 'time';
           if (route.name === 'Settings') iconName = 'settings';
           return <Ionicons name={iconName} size={size} color={color} />;
         },
@@ -33,6 +35,11 @@ export default function DrawerNavigator() {
         name="Dashboard"
         component={DashboardScreen}
         options={{ title: 'Dashboard' }}
+      />
+      <Drawer.Screen
+        name="History"
+        component={HistoryScreen}
+        options={{ title: 'History' }}
       />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
     </Drawer.Navigator>
