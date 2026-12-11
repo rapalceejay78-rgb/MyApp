@@ -27,7 +27,12 @@ export function InventoryProvider({ children }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        setItems(raw ? JSON.parse(raw) : SAMPLE);
+        if (!raw) {
+          setItems(SAMPLE);
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        setItems(Array.isArray(parsed) ? parsed : SAMPLE);
       } catch (e) {
         setItems(SAMPLE);
       } finally {
@@ -38,7 +43,11 @@ export function InventoryProvider({ children }) {
 
   // Save on every change
   useEffect(() => {
-    if (!loading) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => {});
+    if (!loading) {
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch((error) => {
+        console.error('Unable to save inventory:', error);
+      });
+    }
   }, [items, loading]);
 
   const addItem = (data) =>
@@ -56,4 +65,10 @@ export function InventoryProvider({ children }) {
   );
 }
 
-export const useInventory = () => useContext(InventoryContext);
+export const useInventory = () => {
+  const context = useContext(InventoryContext);
+  if (!context) {
+    throw new Error('useInventory must be used within InventoryProvider');
+  }
+  return context;
+};

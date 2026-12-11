@@ -27,9 +27,18 @@ export default function AddEditItemScreen({ navigation, route }) {
 
   const save = () => {
     if (!name.trim()) return Alert.alert('Kulang', 'Lagyan ng pangalan ang item.');
-    const parsedQuantity = parseInt(quantity, 10);
-    const parsedPrice = parseFloat(price);
-    const parsedMinStock = parseInt(minStock, 10);
+    if (!/^\d+$/.test(quantity.trim())) {
+      return Alert.alert('Invalid quantity', 'Quantity must be a whole number of zero or greater.');
+    }
+    if (!/^(?:\d+|\d*\.\d+)$/.test(price.trim())) {
+      return Alert.alert('Invalid price', 'Price must be zero or greater.');
+    }
+    if (!/^\d+$/.test(minStock.trim())) {
+      return Alert.alert('Invalid minimum stock', 'Minimum stock must be a whole number of zero or greater.');
+    }
+    const parsedQuantity = Number(quantity);
+    const parsedPrice = Number(price);
+    const parsedMinStock = Number(minStock);
     if (!Number.isFinite(parsedQuantity) || parsedQuantity < 0) {
       return Alert.alert('Invalid quantity', 'Quantity must be zero or greater.');
     }
