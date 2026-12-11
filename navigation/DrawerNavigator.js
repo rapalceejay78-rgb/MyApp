@@ -1,7 +1,6 @@
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { Ionicons } from '@expo/vector-icons';
 import TabNavigator from './TabNavigator';
-import ProfileScreen from '../screens/ProfileScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import DashboardScreen from '../screens/DashboardScreen';
 
@@ -20,7 +19,6 @@ export default function DrawerNavigator() {
         drawerIcon: ({ color, size }) => {
           let iconName = 'home';
           if (route.name === 'Dashboard') iconName = 'grid';
-          if (route.name === 'Profile') iconName = 'person';
           if (route.name === 'Settings') iconName = 'settings';
           return <Ionicons name={iconName} size={size} color={color} />;
         },
@@ -36,7 +34,6 @@ export default function DrawerNavigator() {
         component={DashboardScreen}
         options={{ title: 'Dashboard' }}
       />
-      <Drawer.Screen name="Profile" component={ProfileScreen} />
       <Drawer.Screen name="Settings" component={SettingsScreen} />
     </Drawer.Navigator>
   );

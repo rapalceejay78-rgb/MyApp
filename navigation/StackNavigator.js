@@ -2,8 +2,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { DrawerActions } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { TouchableOpacity } from 'react-native';
-import HomeScreen from '../screens/HomeScreen';
-import DetailsScreen from '../screens/DetailsScreen';
+import ItemsScreen from '../screens/ItemsScreen';
+import AddEditItemScreen from '../screens/AddEditItemScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -19,9 +19,9 @@ export default function StackNavigator() {
     >
       <Stack.Screen
         name="Home"
-        component={HomeScreen}
+        component={ItemsScreen}
         options={({ navigation }) => ({
-          title: 'Welcome',
+          title: 'Inventory',
           headerLeft: () => (
             <TouchableOpacity
               onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
@@ -33,9 +33,9 @@ export default function StackNavigator() {
         })}
       />
       <Stack.Screen
-        name="Details"
-        component={DetailsScreen}
-        options={{ title: 'Application Details' }}
+        name="AddEditItem"
+        component={AddEditItemScreen}
+        options={{ title: 'Item' }}
       />
     </Stack.Navigator>
   );

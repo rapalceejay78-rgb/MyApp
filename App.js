@@ -3,13 +3,16 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import DrawerNavigator from './navigation/DrawerNavigator';
+import { InventoryProvider } from './context/InventoryContext';
 
 export default function App() {
   return (
     <GestureHandlerRootView style={styles.container}>
-      <NavigationContainer>
-        <DrawerNavigator />
-      </NavigationContainer>
+      <InventoryProvider>
+        <NavigationContainer>
+          <DrawerNavigator />
+        </NavigationContainer>
+      </InventoryProvider>
     </GestureHandlerRootView>
   );
 }
